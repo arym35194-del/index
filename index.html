@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سالتو — محمصة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy:     #6B1E2E;
+      --burgundy-deep:#4A1020;
+      --burgundy-mid: #8B2E42;
+      --burgundy-lite:#B04A60;
+      --offwhite:     #F5F0E8;
+      --cream:        #EDE5D4;
+      --warm-gray:    #C8BCA8;
+      --text-dark:    #2A1A1E;
+      --gold:         #C9A96E;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--offwhite);
+      color: var(--text-dark);
+      font-family: 'Tajawal', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--burgundy-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      box-shadow: 0 4px 24px rgba(74,16,32,.45);
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .logo-main {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.9rem;
+      color: var(--gold);
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: .72rem;
+      color: var(--warm-gray);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-icon {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    /* ── Hero Banner ── */
+    .hero {
+      background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy) 60%, var(--burgundy-mid) 100%);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(201,169,110,.12) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,.06) 0%, transparent 50%);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(201,169,110,.2);
+      border: 1px solid rgba(201,169,110,.4);
+      color: var(--gold);
+      font-size: .78rem;
+      letter-spacing: .2em;
+      padding: .35rem 1rem;
+      border-radius: 2rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,.65);
+      font-size: .95rem;
+      margin-top: .6rem;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      gap: .6rem;
+      padding: 1.4rem 1.2rem .6rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex-shrink: 0;
+      padding: .55rem 1.3rem;
+      border-radius: 2rem;
+      border: 1.5px solid var(--burgundy-lite);
+      background: transparent;
+      color: var(--burgundy);
+      font-family: 'Tajawal', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .22s ease;
+    }
+
+    .tab.active, .tab:hover {
+      background: var(--burgundy);
+      color: var(--offwhite);
+      border-color: var(--burgundy);
+      box-shadow: 0 4px 16px rgba(107,30,46,.3);
+    }
+
+    /* ── Section Title ── */
+    .section-header {
+      padding: 1.4rem 1.5rem .5rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .section-header .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to left, transparent, var(--warm-gray));
+    }
+
+    .section-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--burgundy-deep);
+      white-space: nowrap;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem;
+      padding: 0 1.2rem 1.4rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(107,30,46,.08);
+      transition: transform .2s ease, box-shadow .2s ease;
+      position: relative;
+    }
+
+    .card:active {
+      transform: scale(.97);
+    }
+
+    .card-img {
+      width: 100%; height: 110px;
+      object-fit: cover;
+      display: block;
+      background: var(--cream);
+    }
+
+    .card-emoji {
+      width: 100%; height: 110px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--cream), #e8dcc8);
+    }
+
+    .card-body {
+      padding: .75rem .85rem .8rem;
+    }
+
+    .card-name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+      margin-bottom: .25rem;
+    }
+
+    .card-desc {
+      font-size: .75rem;
+      color: #888;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: .55rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--burgundy);
+    }
+
+    .price span {
+      font-size: .72rem;
+      font-weight: 500;
+      color: var(--burgundy-lite);
+    }
+
+    .add-btn {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background .18s;
+      box-shadow: 0 3px 10px rgba(107,30,46,.35);
+      line-height: 1;
+    }
+
+    .add-btn:active { background: var(--burgundy-deep); }
+
+    /* badge */
+    .badge {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: var(--gold);
+      color: var(--text-dark);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      padding: .2rem .5rem;
+      border-radius: 1rem;
+    }
+
+    /* ── Full-width card ── */
+    .card-wide {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .card-wide .card-emoji {
+      width: 110px;
+      height: 100px;
+      flex-shrink: 0;
+      border-radius: 0;
+    }
+
+    .card-wide .card-body {
+      flex: 1;
+    }
+
+    /* ── Cart Bar ── */
+    .cart-bar {
+      position: fixed;
+      bottom: 1.2rem; left: 1.2rem; right: 1.2rem;
+      background: var(--burgundy-deep);
+      border-radius: 16px;
+      padding: .9rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 30px rgba(74,16,32,.5);
+      transform: translateY(120px);
+      transition: transform .35s cubic-bezier(.22,1,.36,1);
+      z-index: 200;
+    }
+
+    .cart-bar.visible { transform: translateY(0); }
+
+    .cart-info { color: #fff; }
+    .cart-info .count { font-size: .8rem; color: var(--warm-gray); }
+    .cart-info .total { font-size: 1.1rem; font-weight: 900; color: var(--gold); }
+
+    .cart-cta {
+      background: var(--gold);
+      color: var(--text-dark);
+      border: none;
+      border-radius: 10px;
+      padding: .6rem 1.3rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ── Hidden section ── */
+    .menu-section { display: none; }
+    .menu-section.active { display: block; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 100px; left: 50%; transform: translateX(-50%) translateY(30px);
+      background: var(--burgundy-deep);
+      color: #fff;
+      padding: .55rem 1.3rem;
+      border-radius: 2rem;
+      font-size: .85rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all .3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 300;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 5rem;
+      color: var(--warm-gray);
+      font-size: .8rem;
+    }
+
+    footer .brand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--burgundy-lite);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-icon">☕</div>
+  <div class="logo-wrap">
+    <div class="logo-main">Salto</div>
+    <div class="logo-sub">محمصة سالتو</div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-tag">✦ قائمة الطلبات ✦</div>
+  <h1>اكتشف نكهتنا</h1>
+  <p>قهوة مختصة • حلويات فاخرة • أجواء دافئة</p>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('coffee', this)">☕ القهاوي</button>
+  <button class="tab" onclick="switchTab('sweets', this)">🍰 الحلويات</button>
+  <button class="tab" onclick="switchTab('cold', this)">🧊 المشروبات الباردة</button>
+</div>
+
+<!-- ══ COFFEE SECTION ══ -->
+<div class="menu-section active" id="coffee">
+  <div class="section-header">
+    <h2>☕ قهاوي ساخنة</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="addItem('إسبريسو', 12)">
+      <div class="badge">🔥 الأكثر طلباً</div>
+      <div class="card-emoji">☕</div>
+      <div class="card-body">
+        <div class="card-name">إسبريسو</div>
+        <div class="card-desc">شوت مركّز من أفضل بن سالتو</div>
+        <div class="card-footer">
+          <div class="price">12 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('إسبريسو', 12)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('كابتشينو', 18)">
+      <div class="card-emoji">🫗</div>
+      <div class="card-body">
+        <div class="card-name">كابتشينو</div>
+        <div class="card-desc">إسبريسو مع رغوة حليب كثيفة</div>
+        <div class="card-footer">
+          <div class="price">18 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('كابتشينو', 18)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('لاتيه', 20)">
+      <div class="badge">♥ مفضّل</div>
+      <div class="card-emoji">🍵</div>
+      <div class="card-body">
+        <div class="card-name">لاتيه</div>
+        <div class="card-desc">إسبريسو مع حليب مبخّر ناعم</div>
+        <div class="card-footer">
+          <div class="price">20 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('لاتيه', 20)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('فلات وايت', 22)">
+      <div class="card-emoji">🤍</div>
+      <div class="card-body">
+        <div class="card-name">فلات وايت</div>
+        <div class="card-desc">شوتين مع حليب مخملي خفيف</div>
+        <div class="card-footer">
+          <div class="price">22 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('فلات وايت', 22)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-wide" onclick="addItem('فلتر القهوة', 25)">
+      <div class="badge">☆ مختصة</div>
+      <div class="card-emoji">⚗️</div>
+      <div class="card-body">
+        <div class="card-name">فلتر القهوة</div>
+        <div class="card-desc">تحضير يدوي بالأوريغامي أو ڤي60 — نكهات فاكهية دقيقة</div>
+        <div class="card-footer">
+          <div class="price">25 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('فلتر القهوة', 25)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('ماكياتو', 18)">
+      <div class="card-emoji">🫧</div>
+      <div class="card-body">
+        <div class="card-name">ماكياتو</div>
+        <div class="card-desc">إسبريسو بلمسة حليب خفيفة</div>
+        <div class="card-footer">
+          <div class="price">18 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('ماكياتو', 18)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('أمريكانو', 15)">
+      <div class="card-emoji">🖤</div>
+      <div class="card-body">
+        <div class="card-name">أمريكانو</div>
+        <div class="card-desc">إسبريسو ممدود بماء ساخن</div>
+        <div class="card-footer">
+          <div class="price">15 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('أمريكانو', 15)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('موكا', 22)">
+      <div class="card-emoji">🍫</div>
+      <div class="card-body">
+        <div class="card-name">موكا</div>
+        <div class="card-desc">لاتيه مع شوكولاتة بلجيكية</div>
+        <div class="card-footer">
+          <div class="price">22 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('موكا', 22)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SWEETS SECTION ══ -->
+<div class="menu-section" id="sweets">
+  <div class="section-header">
+    <h2>🍰 الحلويات</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="addItem('كيك الجزر', 28)">
+      <div class="badge">🔥 جديد</div>
+      <div class="card-emoji">🥕</div>
+      <div class="card-body">
+        <div class="card-name">كيك الجزر</div>
+        <div class="card-desc">مع كريمة الجبن والقرفة</div>
+        <div class="card-footer">
+          <div class="price">28 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('كيك الجزر', 28)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('براونيز', 25)">
+      <div class="card-emoji">🍫</div>
+      <div class="card-body">
+        <div class="card-name">براونيز</div>
+        <div class="card-desc">شوكولاتة داكنة فاخرة</div>
+        <div class="card-footer">
+          <div class="price">25 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('براونيز', 25)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-wide" onclick="addItem('تشيز كيك نيويورك', 35)">
+      <div class="badge">♥ مفضّل</div>
+      <div class="card-emoji">🧀</div>
+      <div class="card-body">
+        <div class="card-name">تشيز كيك نيويورك</div>
+        <div class="card-desc">كريمي كلاسيكي مع كراميل مملّح فاخر</div>
+        <div class="card-footer">
+          <div class="price">35 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('تشيز كيك نيويورك', 35)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('كرواسون', 18)">
+      <div class="card-emoji">🥐</div>
+      <div class="card-body">
+        <div class="card-name">كرواسون</div>
+        <div class="card-desc">زبدة فرنسية طازجة يومياً</div>
+        <div class="card-footer">
+          <div class="price">18 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('كرواسون', 18)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('لوتس كيك', 32)">
+      <div class="badge">☆ الأكثر طلباً</div>
+      <div class="card-emoji">🌟</div>
+      <div class="card-body">
+        <div class="card-name">لوتس كيك</div>
+        <div class="card-desc">طبقات كريمة البيسكوف</div>
+        <div class="card-footer">
+          <div class="price">32 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('لوتس كيك', 32)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('كوكيز', 15)">
+      <div class="card-emoji">🍪</div>
+      <div class="card-body">
+        <div class="card-name">كوكيز</div>
+        <div class="card-desc">طازج من الفرن — شوكولاتة مزدوجة</div>
+        <div class="card-footer">
+          <div class="price">15 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('كوكيز', 15)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('تيراميسو', 30)">
+      <div class="card-emoji">☕</div>
+      <div class="card-body">
+        <div class="card-name">تيراميسو</div>
+        <div class="card-desc">كريمة ماسكاربوني وبسكويت مشبّع</div>
+        <div class="card-footer">
+          <div class="price">30 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('تيراميسو', 30)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('مافن التوت', 20)">
+      <div class="card-emoji">🫐</div>
+      <div class="card-body">
+        <div class="card-name">مافن التوت</div>
+        <div class="card-desc">توت طازج مع عجينة إسفنجية</div>
+        <div class="card-footer">
+          <div class="price">20 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('مافن التوت', 20)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COLD SECTION ══ -->
+<div class="menu-section" id="cold">
+  <div class="section-header">
+    <h2>🧊 مشروبات باردة</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="addItem('آيس لاتيه', 22)">
+      <div class="badge">♥ مفضّل</div>
+      <div class="card-emoji">🥛</div>
+      <div class="card-body">
+        <div class="card-name">آيس لاتيه</div>
+        <div class="card-desc">إسبريسو بارد مع حليب وثلج</div>
+        <div class="card-footer">
+          <div class="price">22 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('آيس لاتيه', 22)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('كولد برو', 25)">
+      <div class="badge">🔥 رائج</div>
+      <div class="card-emoji">🫙</div>
+      <div class="card-body">
+        <div class="card-name">كولد برو</div>
+        <div class="card-desc">نقيع بارد لـ 18 ساعة — نعومة استثنائية</div>
+        <div class="card-footer">
+          <div class="price">25 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('كولد برو', 25)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-wide" onclick="addItem('فرابيه سالتو', 28)">
+      <div class="badge">☆ خاص</div>
+      <div class="card-emoji">🥤</div>
+      <div class="card-body">
+        <div class="card-name">فرابيه سالتو</div>
+        <div class="card-desc">مزيجنا السري مع كريمة وكراميل — حصري سالتو</div>
+        <div class="card-footer">
+          <div class="price">28 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('فرابيه سالتو', 28)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('ليموناضة', 18)">
+      <div class="card-emoji">🍋</div>
+      <div class="card-body">
+        <div class="card-name">ليموناضة</div>
+        <div class="card-desc">طازجة مع نعناع وشربات</div>
+        <div class="card-footer">
+          <div class="price">18 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('ليموناضة', 18)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('مانجو لاسي', 22)">
+      <div class="card-emoji">🥭</div>
+      <div class="card-body">
+        <div class="card-name">مانجو لاسي</div>
+        <div class="card-desc">مانجو طبيعية مع لبن رايب</div>
+        <div class="card-footer">
+          <div class="price">22 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('مانجو لاسي', 22)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="addItem('آيس موكا', 25)">
+      <div class="card-emoji">🍫</div>
+      <div class="card-body">
+        <div class="card-name">آيس موكا</div>
+        <div class="card-desc">شوكولاتة وإسبريسو بارد</div>
+        <div class="card-footer">
+          <div class="price">25 <span>ريال</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addItem('آيس موكا', 25)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="brand">Salto</div>
+  <div style="margin-top:.3rem">محمصة سالتو — نصنع القهوة بشغف</div>
+</footer>
+
+<!-- Cart Bar -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-info">
+    <div class="count" id="cartCount">0 عناصر</div>
+    <div class="total" id="cartTotal">0 ريال</div>
+  </div>
+  <button class="cart-cta">عرض السلة 🛒</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let cartItems = 0;
+  let cartTotal = 0;
+
+  function switchTab(section, btn) {
+    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(section).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function addItem(name, price) {
+    cartItems++;
+    cartTotal += price;
+    document.getElementById('cartCount').textContent = cartItems + ' عنصر';
+    document.getElementById('cartTotal').textContent = cartTotal + ' ريال';
+    document.getElementById('cartBar').classList.add('visible');
+    showToast('✓ تمت إضافة ' + name);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+</script>
